@@ -134,14 +134,12 @@ popup:
   delay_ms: 300
   block_dismiss: true        # true = 只能点链接或等用户离开; false = 点遮罩可关
   links:
-    - text: 疾风云 · 稳定快速节点多
-      url: "#"
+    - text: ⭐ 杨帆云 · 超便宜
+      url: "https://ml.yfqz1.net/register?code=zA2AWMp2"
       primary: true
-    - text: 杨帆云 · 超便宜
-      url: "#"
       divider_after: true
-  shop_url: "#"
-  shop_text: 购买 Shadowrocket 独享账号 / 海外账号
+  shop_url: "https://zh.hszjy.org"
+  shop_text: 🛒 购买 Shadowrocket 独享账号 / 海外账号
 
 # --- 包含目录 ---
 include:
