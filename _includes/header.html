@@ -1,0 +1,38 @@
+{% include head.html %}
+<a href="#main" class="skip-link">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ site.title }} 首页">
+      <span class="brand-mark" aria-hidden="true">¥1</span>
+      <span class="brand-text">
+        <strong>{{ site.title }}</strong>
+        <small>{{ site.tagline | split: ' · ' | first }}</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+      <ul>
+        {%- for item in site.nav %}
+        {%- assign _active = false -%}
+        {%- if item.url == '/' %}
+          {%- if page.url == '/' %}{% assign _active = true %}{% endif %}
+        {%- elsif item.url != '/' and page.url contains item.url %}
+          {%- assign _active = true %}
+        {%- endif %}
+        <li><a href="{{ item.url | relative_url }}" {% if _active %}aria-current="page" class="is-active"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a href="{{ '/airport/' | relative_url }}" class="btn btn-primary header-cta">查看机场推荐</a>
+  </div>
+  <div class="site-notice" role="note">
+    <div class="container">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span class="notice-text">防失联提示: 请收藏本页并关注最新备用地址更新</span>
+      <a href="{{ '/jichang/' | relative_url }}" class="notice-link">查看备用入口 →</a>
+    </div>
+  </div>
+</header>

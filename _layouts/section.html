@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign sec = site.data.keywords.dimensions | where: "key", page.dimension_key | first -%}
+{%- assign _crumbs = page.crumb_slug | prepend: '/sections/' | append: '/' -%}
+{% include breadcrumb.html crumbs=page.crumbs %}
+<article class="section-page container">
+  <header class="page-header">
+    <p class="eyebrow">关键词栏目 · {{ sec.name | default: page.title }}</p>
+    <h1 class="page-title">
+      <span class="title-icon" aria-hidden="true">
+        <img src="{{ '/assets/images/icons/' | append: sec.icon | append: '.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+      </span>
+      {{ page.title }}
+    </h1>
+    <p class="page-lede">{{ page.description | default: sec.desc }}</p>
+    <p class="section-stat">本栏目收录 <strong>{{ sec.words | size }}</strong> 个相关长尾词, 搜索意图为「{{ sec.intent }}」。</p>
+  </header>
+
+  <section class="block" aria-labelledby="kw-block-title">
+    <h2 id="kw-block-title" class="section-title">本栏目全部关键词</h2>
+    <p class="section-lede">带下划线的为核心词, 字号越大代表搜索权重越高。点击可跳转至标签总览页对应区块。</p>
+    {% include keyword-cloud.html words=sec.words group=sec.key aria=sec.name %}
+  </section>
+
+  {%- if sec.key == 'region' %}
+  <figure class="section-figure">
+    <img src="{{ '/assets/images/hero-network.svg' | relative_url }}"
+         alt="一元机场节点网络示意: 香港、日本、韩国、新加坡、美国等节点互联"
+         width="560" height="420" loading="lazy" decoding="async">
+  </figure>
+  {%- endif %}
+
+  <section class="block block-body" aria-labelledby="body-title">
+    <h2 id="body-title" class="section-title">栏目详解</h2>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </section>
+
+  {%- if page.faq_items %}
+  {% include faq.html items=page.faq_items faq_id=page.crumb_slug title='本栏目常见问题' %}
+  {%- endif %}
+
+  <aside class="related-sections" aria-labelledby="rel-title">
+    <h2 id="rel-title" class="section-title">相关栏目</h2>
+    <ul class="section-links">
+      {%- for d in site.data.keywords.dimensions %}{% unless d.key == sec.key %}
+      <li><a href="{{ '/sections/' | append: d.slug | append: '/' | relative_url }}">{{ d.name }} · {{ d.words | size }} 词</a></li>
+      {%- endunless %}{% endfor %}
+    </ul>
+  </aside>
+</article>

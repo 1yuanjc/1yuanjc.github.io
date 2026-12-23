@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<article class="post-article container">
+  {%- assign _crumbs = page.categories | default: '评测' -%}
+  {% include breadcrumb.html crumbs=page.crumbs %}
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      {%- if page.categories %} · <span class="post-cat">{{ page.categories | join: ' / ' }}</span>{% endif %}
+      {%- if page.reading_time %} · 约 {{ page.reading_time }} 分钟阅读{% endif %}
+    </p>
+    {%- if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="post-body prose">
+    {{ content }}
+  </div>
+  {%- if page.keywords %}
+  <aside class="post-tags" aria-label="本文标签">
+    <h2 class="visually-hidden">本文相关关键词</h2>
+    {% include keyword-cloud.html words=page.keyword_objs aria='本文相关关键词' group='post' %}
+  </aside>
+  {%- endif %}
+  {%- if page.faq_items %}
+  {% include faq.html items=page.faq_items faq_id='post-faq' %}
+  {%- endif %}
+  <nav class="post-nav" aria-label="文章导航">
+    {%- if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}" rel="prev">← {{ page.previous.title }}</a>{% endif %}
+    {%- if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title }} →</a>{% endif %}
+  </nav>
+</article>

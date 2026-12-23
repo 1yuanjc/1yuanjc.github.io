@@ -1,0 +1,16 @@
+{%- comment -%}
+  关键词词云/矩阵渲染
+  参数: words = 词数组 { text, weight, parent }
+        group = 分组名(用于 data 属性)
+        limit = 显示数量(默认全量)
+  说明: 中文关键词使用 uri_escape 生成稳定的锚点 id (slugify 会剥离非 ASCII 字符)。
+{%- endcomment -%}
+<ul class="keyword-cloud" data-group="{{ include.group | default: 'default' }}" aria-label="{{ include.aria | default: '相关关键词' }}">
+  {%- assign _limit = include.limit | default: 999 -%}
+  {%- for w in include.words limit: _limit %}
+  {%- assign _anchor = w.text | uri_escape -%}
+  <li class="kw-item kw-w{{ w.weight }}">
+    <a href="{{ '/tags/' | append: '#' | append: _anchor | relative_url }}" class="kw-link" title="{{ w.text }}" id="kw-{{ _anchor }}">{{ w.text }}</a>
+  </li>
+  {%- endfor %}
+</ul>

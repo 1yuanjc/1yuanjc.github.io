@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<div class="tag-page container">
+  {% include breadcrumb.html crumbs=page.crumbs %}
+  <header class="page-header">
+    <h1 class="page-title">全部关键词标签</h1>
+    <p class="page-lede">按 9 个维度聚合本站覆盖的全部长尾关键词, 点击可直接跳转对应词条区块。</p>
+  </header>
+
+  <nav class="tag-index" aria-label="维度索引">
+    <ul>
+      {%- for d in site.data.keywords.dimensions %}
+      <li><a href="#dim-{{ d.key }}">{{ d.name }}<span class="tag-count">{{ d.words | size }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+
+  {%- for d in site.data.keywords.dimensions %}
+  <section class="tag-group" id="dim-{{ d.key }}" aria-labelledby="dim-{{ d.key }}-title">
+    <h2 id="dim-{{ d.key }}-title" class="section-title">
+      {{ d.name }}
+      <span class="dim-intent">意图: {{ d.intent }}</span>
+    </h2>
+    <p class="dim-desc">{{ d.desc }}</p>
+    {% include keyword-cloud.html words=d.words group=d.key %}
+    <p class="dim-more"><a href="{{ '/sections/' | append: d.slug | append: '/' | relative_url }}">进入「{{ d.name }}」栏目 →</a></p>
+  </section>
+  {%- endfor %}
+</div>

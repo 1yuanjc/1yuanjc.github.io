@@ -1,0 +1,32 @@
+{%- comment -%}
+  面包屑导航(含 BreadcrumbList JSON-LD)
+  参数: crumbs = 数组, 每项 { title, url }
+{%- endcomment -%}
+<nav class="breadcrumb" aria-label="面包屑导航">
+  <ol class="breadcrumb-list">
+    <li><a href="{{ '/' | relative_url }}">首页</a></li>
+    {%- for c in include.crumbs %}
+    <li>
+      {%- if c.url and forloop.last == false %}
+      <a href="{{ c.url | relative_url }}">{{ c.title }}</a>
+      {%- else %}
+      <span aria-current="page">{{ c.title }}</span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- if include.crumbs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "{{ '/' | absolute_url }}" }
+    {%- for c in include.crumbs -%}
+    ,{ "@type": "ListItem", "position": {{ forloop.index | plus: 1 }}, "name": {{ c.title | jsonify }}{% if c.url and forloop.last == false %}, "item": "{{ c.url | absolute_url }}"{% endif %} }
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}

@@ -1,0 +1,38 @@
+{%- comment -%}
+  FAQ 手风琴(含 FAQPage JSON-LD)
+  参数: items = 数组, 每项 { q, a }
+        faq_id = 唯一 id 前缀(可选)
+{%- endcomment -%}
+{%- assign _fid = include.faq_id | default: 'faq' -%}
+<section class="faq" aria-labelledby="{{ _fid }}-title">
+  <h2 id="{{ _fid }}-title" class="section-title">{{ include.title | default: '常见问题解答' }}</h2>
+  <div class="faq-list">
+    {%- for item in include.items %}
+    {%- assign _iid = _fid | append: '-q' | append: forloop.index -%}
+    <details class="faq-item" {% if forloop.first %}open{% endif %}>
+      <summary id="{{ _iid }}" aria-controls="{{ _iid }}-a">
+        <span class="faq-q">{{ item.q }}</span>
+        <span class="faq-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="faq-a" id="{{ _iid }}-a" role="region" aria-labelledby="{{ _iid }}">
+        {{ item.a | markdownify }}
+      </div>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in include.items -%}
+    {
+      "@type": "Question",
+      "name": {{ item.q | jsonify }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | strip_html | strip_newlines | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

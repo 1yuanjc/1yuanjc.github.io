@@ -1,0 +1,177 @@
+# ==========================================================================
+# 机场推荐数据 · 用于 /airport/ 列表页与详情页
+# 每个条目字段说明:
+#   slug        路径名 (/airport/<slug>/)
+#   name        机场名称
+#   badge       角标文字(推荐/高速/旗舰/入门)
+#   badge_type  角标配色(red/purple/emerald/blue/gray)
+#   price       起价描述
+#   protocols   协议标签
+#   nodes       节点数量描述
+#   summary     一句话简介
+#   tags        特性标签数组
+#   pros        优点数组
+#   cons        缺点数组
+#   suitable    适合人群
+#   featured    是否首页热门推荐(取前 3 个)
+#   rating      评分(1-5)
+# ==========================================================================
+
+airports:
+
+  - slug: yiyuan
+    name: 一元机场
+    badge: 推荐
+    badge_type: red
+    price: 低至 ¥5/月
+    protocols: SS / SSR
+    nodes: 10+ 节点
+    summary: 入门级性价比之选, 月付低至 5 元, 适合轻量使用。
+    tags: [高性价比, 门槛低, 全平台]
+    rating: 4.2
+    featured: true
+    pros:
+      - 价格极低, 入门套餐月付仅 5 元起
+      - 无需复杂配置, 一键导入订阅即可用
+      - 支持 SS/SSR 主流协议, 客户端兼容性好
+      - 节点覆盖香港、日本、新加坡等主流地区
+    cons:
+      - 晚高峰时段可能出现一定拥堵
+      - 流媒体解锁能力有限
+      - 客服响应速度一般
+    suitable: 轻度使用者、学生群体、新手用户、需要备用节点的人
+
+  - slug: suyun
+    name: 速云机场
+    badge: 高速
+    badge_type: purple
+    price: ¥15/月起
+    protocols: V2Ray
+    nodes: 50+ 节点
+    summary: 全中转线路, 4K 视频流畅播放, 游戏低延迟。
+    tags: [全中转, 流媒体, 游戏加速]
+    rating: 4.5
+    featured: true
+    pros:
+      - BGP 中转线路, 晚高峰稳定性优于直连
+      - 支持 4K 流媒体流畅播放
+      - 节点数量多, 覆盖地区广
+    cons:
+      - 单价高于入门级机场
+      - 部分冷门地区节点较少
+    suitable: 流媒体用户、游戏玩家、中度使用人群
+
+  - slug: jiguang
+    name: 极光加速
+    badge: 旗舰
+    badge_type: emerald
+    price: ¥30/月起
+    protocols: Trojan
+    nodes: 80+ 节点
+    summary: IEPL 纯专线, 流媒体全解锁, 企业级稳定性。
+    tags: [IEPL专线, 流媒体解锁, 高稳定]
+    rating: 4.7
+    featured: true
+    pros:
+      - IEPL 企业级专线, 延迟最低、丢包最少
+      - 流媒体解锁能力强, 支持多区域库
+      - 客服响应快, 有活跃用户社区
+    cons:
+      - 价格最高, 不适合纯轻度用户
+      - 需要一定的客户端配置基础
+    suitable: 重度流媒体用户、对稳定性要求高的用户、商用场景
+
+  - slug: xingyun
+    name: 星云机场
+    badge: 入门
+    badge_type: gray
+    price: ¥8/月起
+    protocols: SS / V2Ray
+    nodes: 30+ 节点
+    summary: 适合新手的入门选择, 教程完善上手快。
+    tags: [新手上手, 教程完善]
+    rating: 4.0
+    pros:
+      - 官方教程详细, 新手友好
+      - 支持多协议, 客户端选择灵活
+      - 价格适中
+    cons:
+      - 高峰时段速度波动较明显
+      - 部分地区节点质量不均
+    suitable: 初次接触代理服务的新手
+
+  - slug: mibei
+    name: 蜜贝机场
+    badge: 推荐
+    badge_type: blue
+    price: ¥12/月起
+    protocols: V2Ray / Trojan
+    nodes: 40+ 节点
+    summary: 平衡价格与体验, 日常浏览与轻量流媒体够用。
+    tags: [性价比, 日常够用]
+    rating: 4.1
+    pros:
+      - 价格与体验平衡较好
+      - 主流地区节点齐全
+      - 支持订阅链接导入
+    cons:
+      - 高峰时段偶有波动
+      - 客服在线时间有限
+    suitable: 日常办公、查资料、轻量流媒体的用户
+
+  - slug: niubi
+    name: 牛壁机场
+    badge: 高速
+    badge_type: purple
+    price: ¥18/月起
+    protocols: V2Ray
+    nodes: 60+ 节点
+    summary: 带宽充足, 适合大文件下载与多设备并发。
+    tags: [大带宽, 多设备]
+    rating: 4.3
+    pros:
+      - 带宽资源充足, 下载速度快
+      - 支持较多设备同时在线
+      - 节点更新较及时
+    cons:
+      - 单价略高于入门档
+      - 流媒体解锁非全区域
+    suitable: 大文件下载、多设备家庭用户
+
+  - slug: taishan
+    name: 泰山网络
+    badge: 旗舰
+    badge_type: emerald
+    price: ¥28/月起
+    protocols: Trojan / V2Ray
+    nodes: 70+ 节点
+    summary: 老牌中转线路, 稳定性口碑较好。
+    tags: [老牌, 稳定]
+    rating: 4.4
+    pros:
+      - 运营时间较长, 用户口碑稳定
+      - 中转线路质量好, 晚高峰表现佳
+      - 支持多种客户端
+    cons:
+      - 价格偏高
+      - 节点数量不及部分旗舰级
+    suitable: 看重长期稳定的用户
+
+  - slug: baibianxiaoying
+    name: 百变小樱
+    badge: 入门
+    badge_type: gray
+    price: ¥6/月起
+    protocols: SS / SSR / V2Ray
+    nodes: 20+ 节点
+    summary: 价格亲民, 适合作为备用机场。
+    tags: [亲民, 备用]
+    rating: 3.9
+    pros:
+      - 价格低, 适合作为备用
+      - 支持协议种类多
+      - 注册流程简单
+    cons:
+      - 高峰时段拥堵较明显
+      - 节点地区覆盖有限
+    suitable: 需要备用节点、预算有限的用户

@@ -1,0 +1,265 @@
+# ==========================================================================
+# 关键词库 · 一元机场 SEO 聚合站
+# 9 个维度, 合计约 180 个长尾词。
+# 每个维度字段说明:
+#   key        维度标识
+#   name       维度中文名(用于栏目与面包屑)
+#   desc       维度说明(用于栏目页 meta description)
+#   intent     搜索意图(导航/商业/信息/交易)
+#   words      词组数组 { text, weight, parent }
+#               weight 1=核心 2=重要 3=长尾
+#               parent 归属核心词(用于内链锚文本)
+# ==========================================================================
+
+meta:
+  total_hint: 180
+  updated: 2026-12
+
+dimensions:
+
+  # ----------------------------------------------------------------------
+  # 1. 价格词
+  # ----------------------------------------------------------------------
+  - key: price
+    name: 价格套餐
+    icon: price
+    slug: taocan
+    desc: 一元机场套餐价格一览, 含年付、两年付、月付等不同档位, 以及日均成本换算。
+    intent: 交易
+    words:
+      - { text: 一元机场价格, weight: 1, parent: 一元机场 }
+      - { text: 一元机场套餐, weight: 1, parent: 一元机场 }
+      - { text: 一元机场多少钱, weight: 1, parent: 一元机场 }
+      - { text: 一元机场年付, weight: 1, parent: 一元机场套餐 }
+      - { text: 一元机场两年付, weight: 1, parent: 一元机场套餐 }
+      - { text: 一元机场月付, weight: 2, parent: 一元机场套餐 }
+      - { text: 一元机场传家宝套餐, weight: 1, parent: 一元机场套餐 }
+      - { text: 一元机场免费试用, weight: 2, parent: 一元机场套餐 }
+      - { text: 一元机场性价比, weight: 1, parent: 一元机场 }
+      - { text: 一元机场日均费用, weight: 2, parent: 一元机场价格 }
+      - { text: 一元机场一元套餐, weight: 2, parent: 一元机场套餐 }
+      - { text: 一元机场流量套餐, weight: 2, parent: 一元机场套餐 }
+      - { text: 一元机场不限量套餐, weight: 2, parent: 一元机场套餐 }
+      - { text: 一元机场续费价格, weight: 3, parent: 一元机场价格 }
+      - { text: 一元机场优惠券, weight: 3, parent: 一元机场价格 }
+      - { text: 一元机场最便宜套餐, weight: 2, parent: 一元机场价格 }
+
+  # ----------------------------------------------------------------------
+  # 2. 地域线路词
+  # ----------------------------------------------------------------------
+  - key: region
+    name: 地域线路
+    icon: node
+    slug: jiexi
+    desc: 一元机场各地域节点解析, 涵盖香港、台湾、日本、韩国、新加坡、美国、英国等主流线路的延迟与适用场景。
+    intent: 商业
+    words:
+      - { text: 一元机场节点, weight: 1, parent: 一元机场 }
+      - { text: 一元机场香港节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场台湾节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场日本节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场韩国节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场新加坡节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场美国节点, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场英国节点, weight: 2, parent: 一元机场节点 }
+      - { text: 一元机场德国节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场马来西亚节点, weight: 2, parent: 一元机场节点 }
+      - { text: 一元机场土耳其节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场阿根廷节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场印度节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场菲律宾节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场越南节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场泰国节点, weight: 3, parent: 一元机场节点 }
+      - { text: 一元机场香港中转, weight: 2, parent: 一元机场香港节点 }
+      - { text: 一元机场IEPL专线, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场BGP中转, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场原生IP, weight: 1, parent: 一元机场节点 }
+      - { text: 一元机场落地节点, weight: 2, parent: 一元机场节点 }
+      - { text: 一元机场回国节点, weight: 3, parent: 一元机场节点 }
+
+  # ----------------------------------------------------------------------
+  # 3. 协议技术词
+  # ----------------------------------------------------------------------
+  - key: protocol
+    name: 协议技术
+    icon: protocol
+    slug: xieyi
+    desc: 一元机场协议支持说明, VLESS、XHTTP、Shadowsocks、Trojan、V2Ray、Clash 等协议的兼容性与客户端选择。
+    intent: 信息
+    words:
+      - { text: 一元机场协议, weight: 1, parent: 一元机场 }
+      - { text: 一元机场VLESS, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场XHTTP, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场Shadowsocks, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场Trojan, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场V2Ray, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场Clash订阅, weight: 1, parent: 一元机场协议 }
+      - { text: 一元机场订阅链接, weight: 1, parent: 一元机场 }
+      - { text: 一元机场订阅转换, weight: 2, parent: 一元机场订阅链接 }
+      - { text: 一元机场通用订阅, weight: 2, parent: 一元机场订阅链接 }
+      - { text: 一元机场Hysteria, weight: 2, parent: 一元机场协议 }
+      - { text: 一元机场TUIC, weight: 2, parent: 一元机场协议 }
+      - { text: 一元机场Reality, weight: 2, parent: 一元机场协议 }
+      - { text: 一元机场SSR, weight: 3, parent: 一元机场协议 }
+      - { text: 一元机场socks5, weight: 3, parent: 一元机场协议 }
+      - { text: 一元机场加密方式, weight: 3, parent: 一元机场协议 }
+      - { text: 一元机场传输协议, weight: 3, parent: 一元机场协议 }
+      - { text: 一元机场节点测速, weight: 1, parent: 一元机场 }
+
+  # ----------------------------------------------------------------------
+  # 4. 设备平台词
+  # ----------------------------------------------------------------------
+  - key: device
+    name: 设备平台
+    icon: download
+    slug: xiazai
+    desc: 一元机场全平台客户端下载, 覆盖 Windows、macOS、iOS、Android、Linux 与路由器, 含小火箭、Clash、v2rayN 等。
+    intent: 导航
+    words:
+      - { text: 一元机场客户端, weight: 1, parent: 一元机场 }
+      - { text: 一元机场下载, weight: 1, parent: 一元机场 }
+      - { text: 一元机场Windows, weight: 1, parent: 一元机场下载 }
+      - { text: 一元机场macOS, weight: 1, parent: 一元机场下载 }
+      - { text: 一元机场iOS, weight: 1, parent: 一元机场下载 }
+      - { text: 一元机场安卓, weight: 1, parent: 一元机场下载 }
+      - { text: 一元机场Android, weight: 2, parent: 一元机场下载 }
+      - { text: 一元机场Linux, weight: 2, parent: 一元机场下载 }
+      - { text: 一元机场小火箭, weight: 1, parent: 一元机场iOS }
+      - { text: 一元机场Shadowrocket, weight: 2, parent: 一元机场小火箭 }
+      - { text: 一元机场Clash客户端, weight: 1, parent: 一元机场客户端 }
+      - { text: 一元机场ClashX, weight: 2, parent: 一元机场macOS }
+      - { text: 一元机场v2rayN, weight: 1, parent: 一元机场Windows }
+      - { text: 一元机场v2rayNG, weight: 2, parent: 一元机场安卓 }
+      - { text: 一元机场路由器, weight: 2, parent: 一元机场下载 }
+      - { text: 一元机场OpenWrt, weight: 3, parent: 一元机场路由器 }
+      - { text: 一元机场电视盒子, weight: 3, parent: 一元机场下载 }
+      - { text: 一元机场App, weight: 1, parent: 一元机场下载 }
+      - { text: 一元机场电脑版, weight: 2, parent: 一元机场下载 }
+      - { text: 一元机场手机版, weight: 2, parent: 一元机场下载 }
+
+  # ----------------------------------------------------------------------
+  # 5. 痛点场景词
+  # ----------------------------------------------------------------------
+  - key: pain
+    name: 痛点场景
+    icon: shield
+    slug: wenti
+    desc: 一元机场稳定性、速度、防失联与客服等高频问题解答, 帮你判断是否值得长期使用。
+    intent: 信息
+    words:
+      - { text: 一元机场怎么样, weight: 1, parent: 一元机场 }
+      - { text: 一元机场稳定吗, weight: 1, parent: 一元机场怎么样 }
+      - { text: 一元机场速度, weight: 1, parent: 一元机场 }
+      - { text: 一元机场不限速, weight: 1, parent: 一元机场速度 }
+      - { text: 一元机场跑路, weight: 1, parent: 一元机场怎么样 }
+      - { text: 一元机场靠谱吗, weight: 1, parent: 一元机场怎么样 }
+      - { text: 一元机场安全吗, weight: 2, parent: 一元机场怎么样 }
+      - { text: 一元机场防失联, weight: 1, parent: 一元机场 }
+      - { text: 一元机场备用地址, weight: 1, parent: 一元机场防失联 }
+      - { text: 一元机场最新地址, weight: 1, parent: 一元机场 }
+      - { text: 一元机场官网打不开, weight: 2, parent: 一元机场最新地址 }
+      - { text: 一元机场客服, weight: 2, parent: 一元机场 }
+      - { text: 一元机场退款, weight: 2, parent: 一元机场 }
+      - { text: 一元机场掉线, weight: 3, parent: 一元机场稳定吗 }
+      - { text: 一元机场延迟高, weight: 3, parent: 一元机场速度 }
+      - { text: 一元机场能用多久, weight: 2, parent: 一元机场怎么样 }
+      - { text: 一元机场值得买吗, weight: 1, parent: 一元机场怎么样 }
+
+  # ----------------------------------------------------------------------
+  # 6. 测评词
+  # ----------------------------------------------------------------------
+  - key: review
+    name: 评测实测
+    icon: review
+    slug: pingce
+    desc: 一元机场实测报告汇总, 包含节点测速、流媒体解锁、下载速度与真实用户反馈数据。
+    intent: 信息
+    words:
+      - { text: 一元机场评测, weight: 1, parent: 一元机场 }
+      - { text: 一元机场怎么样, weight: 1, parent: 一元机场评测 }
+      - { text: 一元机场实测, weight: 1, parent: 一元机场评测 }
+      - { text: 一元机场测速, weight: 1, parent: 一元机场评测 }
+      - { text: 一元机场真实体验, weight: 1, parent: 一元机场评测 }
+      - { text: 一元机场用户评价, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场口碑, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场解锁Netflix, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场解锁ChatGPT, weight: 1, parent: 一元机场评测 }
+      - { text: 一元机场解锁TikTok, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场看4K视频, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场游戏加速, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场晚高峰, weight: 2, parent: 一元机场测速 }
+      - { text: 一元机场2026评测, weight: 2, parent: 一元机场评测 }
+      - { text: 一元机场跑分, weight: 3, parent: 一元机场测速 }
+
+  # ----------------------------------------------------------------------
+  # 7. 对比词
+  # ----------------------------------------------------------------------
+  - key: compare
+    name: 对比榜单
+    icon: speed
+    slug: duibi
+    desc: 一元机场与其他主流机场的横向对比, 从价格、流量、线路、协议与稳定性维度打分。
+    intent: 商业
+    words:
+      - { text: 一元机场对比, weight: 1, parent: 一元机场 }
+      - { text: 一元机场和XX机场对比, weight: 2, parent: 一元机场对比 }
+      - { text: 一元机场哪个好, weight: 1, parent: 一元机场对比 }
+      - { text: 一元机场排名, weight: 1, parent: 一元机场对比 }
+      - { text: 一元机场推荐, weight: 1, parent: 一元机场对比 }
+      - { text: 2026机场推荐, weight: 2, parent: 一元机场推荐 }
+      - { text: 便宜机场推荐, weight: 2, parent: 一元机场推荐 }
+      - { text: 一元机场和一分机场区别, weight: 3, parent: 一元机场对比 }
+      - { text: 一元机场和老牌机场对比, weight: 3, parent: 一元机场对比 }
+      - { text: 一元机场性价比排行, weight: 2, parent: 一元机场排名 }
+      - { text: 高性价比机场榜单, weight: 2, parent: 一元机场排名 }
+      - { text: 一元机场vs机场贵宾厅, weight: 3, parent: 一元机场对比 }
+      - { text: 一元机场和免费机场对比, weight: 3, parent: 一元机场对比 }
+      - { text: 一元机场最佳选择, weight: 2, parent: 一元机场哪个好 }
+
+  # ----------------------------------------------------------------------
+  # 8. 疑问词
+  # ----------------------------------------------------------------------
+  - key: question
+    name: 常见疑问
+    icon: protocol
+    slug: faq
+    desc: 一元机场高频疑问解答, 涵盖注册、购买、订阅导入、协议选择、设备适配与售后等问题。
+    intent: 信息
+    words:
+      - { text: 一元机场是什么, weight: 1, parent: 一元机场 }
+      - { text: 一元机场怎么注册, weight: 1, parent: 一元机场 }
+      - { text: 一元机场怎么买, weight: 1, parent: 一元机场 }
+      - { text: 一元机场怎么用, weight: 1, parent: 一元机场 }
+      - { text: 一元机场怎么订阅, weight: 1, parent: 一元机场 }
+      - { text: 一元机场支持哪些设备, weight: 2, parent: 一元机场怎么用 }
+      - { text: 一元机场支持几个人用, weight: 2, parent: 一元机场怎么用 }
+      - { text: 一元机场流量怎么算, weight: 2, parent: 一元机场怎么用 }
+      - { text: 一元机场可以退款吗, weight: 2, parent: 一元机场怎么买 }
+      - { text: 一元机场能开发票吗, weight: 3, parent: 一元机场怎么买 }
+      - { text: 一元机场怎么找回账号, weight: 3, parent: 一元机场怎么注册 }
+      - { text: 一元机场订阅多久更新, weight: 2, parent: 一元机场怎么订阅 }
+      - { text: 一元机场支付方式, weight: 2, parent: 一元机场怎么买 }
+      - { text: 一元机场支付宝付款, weight: 2, parent: 一元机场支付方式 }
+      - { text: 一元机场需要实名吗, weight: 2, parent: 一元机场怎么注册 }
+
+  # ----------------------------------------------------------------------
+  # 9. 反问词
+  # ----------------------------------------------------------------------
+  - key: rhetorical
+    name: 反问引导
+    icon: money
+    slug: fanwen
+    desc: 一元机场是不是智商税? 便宜机场能不能用? 以反问切入的选购决策内容。
+    intent: 信息
+    words:
+      - { text: 一元机场是智商税吗, weight: 1, parent: 一元机场怎么样 }
+      - { text: 一元机场还能用吗, weight: 1, parent: 一元机场怎么样 }
+      - { text: 一元机场真的便宜吗, weight: 1, parent: 一元机场价格 }
+      - { text: 一元机场到底值不值, weight: 1, parent: 一元机场值得买吗 }
+      - { text: 便宜机场能长期用吗, weight: 2, parent: 一元机场怎么样 }
+      - { text: 一元机场为什么不跑路, weight: 2, parent: 一元机场跑路 }
+      - { text: 一元机场是不是骗局, weight: 2, parent: 一元机场靠谱吗 }
+      - { text: 一元机场为什么这么便宜, weight: 1, parent: 一元机场价格 }
+      - { text: 一元机场速度真的快吗, weight: 2, parent: 一元机场速度 }
+      - { text: 一元机场为什么这么多人用, weight: 2, parent: 一元机场怎么样 }
+      - { text: 一元机场还有必要买吗, weight: 2, parent: 一元机场值得买吗 }

@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- assign ap = page.airport -%}
+<article class="detail-page container">
+  {% include breadcrumb.html crumbs=page.crumbs %}
+  <header class="detail-header">
+    <p class="eyebrow">{{ page.eyebrow | default: '机场详情' }}</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if ap %}
+    <div class="detail-badges">
+      <span class="badge badge-{{ ap.badge_type }}">{{ ap.badge }}</span>
+      <span class="detail-rating" aria-label="评分 {{ ap.rating }}">★ {{ ap.rating }}</span>
+    </div>
+    {%- endif %}
+    <p class="page-lede">{{ page.description }}</p>
+  </header>
+
+  <div class="detail-body prose">
+    {{ content }}
+  </div>
+
+  {%- if ap %}
+  <section class="block" aria-labelledby="proscons-title">
+    <h2 id="proscons-title" class="section-title">优缺点速览</h2>
+    <div class="proscons-grid">
+      <div class="proscons-col proscons-pros">
+        <h3>优点</h3>
+        <ul>
+          {%- for p in ap.pros %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="proscons-col proscons-cons">
+        <h3>缺点</h3>
+        <ul>
+          {%- for c in ap.cons %}<li>{{ c }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <p class="proscons-suitable"><strong>适合人群:</strong> {{ ap.suitable }}</p>
+  </section>
+  {%- endif %}
+
+  {%- if page.faq_items %}
+  {% include faq.html items=page.faq_items faq_id=page.slug %}
+  {%- endif %}
+
+  <aside class="related-links" aria-labelledby="rel-title">
+    <h2 id="rel-title" class="section-title">相关页面</h2>
+    <ul class="section-links">
+      <li><a href="{{ '/airport/' | relative_url }}">全部机场推荐</a></li>
+      <li><a href="{{ '/review/' | relative_url }}">机场评测列表</a></li>
+      <li><a href="{{ '/tutorial/' | relative_url }}">使用教程</a></li>
+      <li><a href="{{ '/download/' | relative_url }}">客户端下载</a></li>
+    </ul>
+  </aside>
+</article>

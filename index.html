@@ -1,0 +1,240 @@
+---
+layout: default
+title: 一元机场
+page_title: 一元机场导航 | 便宜机场推荐_Clash节点订阅_机场评测排行
+page_desc: 一元机场导航提供高性价比便宜机场推荐、真实机场评测、Clash订阅节点分享及代理客户端使用教程, 帮你找到稳定高速的网络加速服务, 新手也能快速上手。
+og_type: website
+page_keywords:
+  - 一元机场
+  - 便宜机场
+  - 机场推荐
+  - Clash订阅
+  - Clash节点
+  - 机场评测
+  - 网络加速
+  - 一元机场导航
+  - 机场排行
+faq_items:
+  - q: 什么是机场/代理服务?
+    a: 机场(代理服务)是一种提供网络加速和跨境访问的服务。通过订阅机场的节点, 可以访问海外网站、观看流媒体、玩游戏等。机场通常提供多种协议(SS/SSR/V2Ray/Trojan)和多个地区的节点供选择。
+  - q: 如何选择适合自己的机场?
+    a: 选择机场需要考虑价格预算、节点数量与地区、线路质量(直连/中转/IEPL)、流媒体解锁能力、客服响应速度, 以及是否支持你正在使用的客户端协议。建议先购买月付或试用套餐测试实际速度。
+  - q: Clash 订阅链接如何使用?
+    a: 在 Clash 客户端中进入"配置"或"订阅"页面, 粘贴机场提供的订阅链接, 点击更新即可自动拉取节点配置。推荐使用 Clash Meta 或 Clash Verge 客户端获得最佳体验。
+  - q: 机场节点速度慢怎么办?
+    a: 可以尝试切换不同地区的节点、更换协议类型、在客户端中启用快速重连或负载均衡、检查本地网络环境、联系机场客服反馈。如果长期速度不理想, 建议更换机场。
+  - q: 一元机场真的只要一元吗?
+    a: “一元机场”是品牌名称, 并非指价格仅为一元。不过一元机场确实以高性价比著称, 入门套餐通常低至 5-10 元/月, 适合预算有限的用户。建议根据自身需求选择合适的套餐。
+---
+
+<div class="home">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero-dark" id="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 id="hero-title">精选<span class="grad-text">高性价比</span>机场推荐</h1>
+      <p class="hero-sub">一元机场导航 — 专注分享便宜、稳定、高速的代理机场</p>
+      <p class="hero-desc">收录优质机场 / 一元机场 / 便宜机场, 提供 Clash 订阅、节点评测与网络加速教程</p>
+      <div class="hero-actions">
+        <a href="{{ '/airport/' | relative_url }}" class="btn-gradient">查看机场推荐 →</a>
+        <a href="{{ '/tutorial/' | relative_url }}" class="btn-glass">新手教程</a>
+      </div>
+      <ul class="hero-stats" aria-label="站点数据">
+        <li><strong>{{ site.data.airports.airports | size }}</strong><span>精选机场</span></li>
+        <li><strong>{{ site.data.tutorials.tutorials | size }}</strong><span>图文教程</span></li>
+        <li><strong>{{ site.data.keywords.meta.total_hint }}</strong><span>关键词聚合</span></li>
+        <li><strong>{{ site.posts.size }}</strong><span>评测文章</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES ==================== -->
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 id="features-title" class="section-title">为什么选择我们</h2>
+      <p class="section-lede">我们致力于为每位用户提供最优质的机场推荐与网络体验。</p>
+      <ul class="cards-3">
+        <li class="card-panel">
+          <span class="cp-icon cp-blue" aria-hidden="true">
+            <img src="{{ '/assets/images/icons/shield.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+          </span>
+          <h3>精选推荐</h3>
+          <p>人工筛选, 每一家机场都经过速度、稳定性和性价比评估。</p>
+        </li>
+        <li class="card-panel">
+          <span class="cp-icon cp-green" aria-hidden="true">
+            <img src="{{ '/assets/images/icons/speed.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+          </span>
+          <h3>实时更新</h3>
+          <p>定期评测更新, 确保推荐信息准确有效, 失效节点第一时间标注。</p>
+        </li>
+        <li class="card-panel">
+          <span class="cp-icon cp-purple" aria-hidden="true">
+            <img src="{{ '/assets/images/icons/protocol.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+          </span>
+          <h3>详细教程</h3>
+          <p>从 Clash 到 Shadowrocket, 手把手图文教程帮你快速上手。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 什么是机场 ==================== -->
+  <section class="block block-surface" id="what-is-airport" aria-labelledby="what-title">
+    <div class="container">
+      <h2 id="what-title" class="section-title">什么是<span class="grad-text">一元机场</span>?</h2>
+      <p class="section-lede">从零了解机场服务的由来、优势与适用场景。</p>
+      <div class="prose">
+        <h3>为什么叫"机场"?</h3>
+        <p>在网络代理领域, <strong>机场</strong>这个称呼源于一个形象的比喻——把互联网比作天空, 每个<strong>代理节点</strong>就像一座机场, 用户的数据包如同飞机从机场起飞, 穿越云层, 最终降落在目的地。随着 V2Ray、Trojan、Clash 等工具的普及, "机场"已成为代理服务行业约定俗成的称呼。</p>
+        <h3>为什么价格这么低?</h3>
+        <ul>
+          <li><strong>规模化运营</strong>: 大型服务商通过大量用户分摊服务器与带宽成本。</li>
+          <li><strong>线路简化</strong>: 低价机场通常采用直连或单程中转线路, 日常浏览与流媒体完全够用。</li>
+          <li><strong>低运维模式</strong>: 自动化运维减少人工客服成本, 将节省的费用让利给用户。</li>
+          <li><strong>竞争激烈</strong>: 市场百花齐放, 低价策略推动整个行业价格下降。</li>
+        </ul>
+        <h3>一元机场适合哪些人?</h3>
+        <p>一元机场定位清晰——主打高性价比的入门级代理服务, 特别适合轻度使用者、学生群体、新手用户, 以及需要备用节点防止断网的人。更多细节见 <a href="{{ '/sections/wenti/' | relative_url }}">痛点场景栏目</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 热门机场推荐 ==================== -->
+  <section class="block" id="hot-airports" aria-labelledby="hot-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 id="hot-title" class="section-title">热门机场推荐</h2>
+        <a href="{{ '/airport/' | relative_url }}" class="section-head-more">查看全部 →</a>
+      </div>
+      <ul class="airport-grid">
+        {%- for ap in site.data.airports.airports limit: 3 %}
+        <li class="airport-card">
+          <div class="airport-card-head">
+            <span class="badge badge-{{ ap.badge_type }}">{{ ap.badge }}</span>
+            <h3 class="airport-name">{{ ap.name }}</h3>
+          </div>
+          <p class="airport-summary">{{ ap.summary }}</p>
+          <div class="airport-tags">
+            <span class="tag tag-price">{{ ap.price }}</span>
+            <span class="tag tag-proto">{{ ap.protocols }}</span>
+            <span class="tag tag-node">{{ ap.nodes }}</span>
+          </div>
+          <a class="airport-detail-link" href="{{ '/airport/' | append: ap.slug | append: '/' | relative_url }}">了解详情 →</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 客户端下载 ==================== -->
+  <section class="block block-surface" id="clients-section" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 id="clients-title" class="section-title">客户端下载</h2>
+        <a href="{{ '/download/' | relative_url }}" class="section-head-more">全部客户端 →</a>
+      </div>
+      <ul class="cards-3">
+        <li class="card-panel">
+          <span class="cp-icon cp-blue" aria-hidden="true"><img src="{{ '/assets/images/icons/download.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy"></span>
+          <h3>Windows / macOS</h3>
+          <p>v2rayN、Clash for Windows、ClashX 等桌面客户端, 功能完整、订阅管理方便。</p>
+        </li>
+        <li class="card-panel">
+          <span class="cp-icon cp-green" aria-hidden="true"><img src="{{ '/assets/images/icons/download.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy"></span>
+          <h3>iOS / Android</h3>
+          <p>Shadowrocket(小火箭)、v2rayNG、Clash for Android, 随时随地保持连接。</p>
+        </li>
+        <li class="card-panel">
+          <span class="cp-icon cp-purple" aria-hidden="true"><img src="{{ '/assets/images/icons/node.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy"></span>
+          <h3>Linux / 路由器</h3>
+          <p>Clash CLI、v2ray-core 与 OpenWrt 插件, 实现全屋设备统一加速。</p>
+        </li>
+      </ul>
+      <p class="block-more"><a href="{{ '/sections/xiazai/' | relative_url }}" class="btn btn-outline">查看全部客户端说明 →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== 使用教程三卡 ==================== -->
+  <section class="block" id="tutorials-section" aria-labelledby="tutorials-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 id="tutorials-title" class="section-title">使用教程</h2>
+        <a href="{{ '/tutorial/' | relative_url }}" class="section-head-more">查看全部 →</a>
+      </div>
+      <ul class="tutorial-grid">
+        {%- for t in site.data.tutorials.tutorials limit: 3 %}
+        <li class="tutorial-card">
+          <a href="{{ '/tutorial/' | append: t.slug | append: '/' | relative_url }}">
+            <span class="tutorial-icon" aria-hidden="true">
+              <img src="{{ '/assets/images/icons/' | append: t.icon | append: '.svg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+            </span>
+            <h3 class="tutorial-name">{{ t.name }}</h3>
+            <span class="tutorial-platform">{{ t.platform }}</span>
+            <p class="tutorial-summary">{{ t.summary }}</p>
+            <span class="tutorial-more">查看教程 →</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 最新文章 ==================== -->
+  {%- if site.posts.size > 0 %}
+  <section class="block block-surface" id="latest-posts" aria-labelledby="posts-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 id="posts-title" class="section-title">最新文章</h2>
+        <a href="{{ '/review/' | relative_url }}" class="section-head-more">查看全部 →</a>
+      </div>
+      <ul class="posts-grid">
+        {%- for post in site.posts limit: 4 %}
+        <li class="post-item">
+          <a href="{{ post.url | relative_url }}">
+            <span class="post-item-cat">{{ post.categories | join: ' / ' | default: '资讯' }}</span>
+            <h3 class="post-item-title">{{ post.title }}</h3>
+            <p class="post-item-excerpt">{{ post.excerpt | strip_html | truncate: 100 }}</p>
+            <time class="post-item-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="block" id="faq-section" aria-labelledby="home-faq-title">
+    <div class="container">
+      {% include faq.html items=page.faq_items faq_id='home-faq' title='常见问题' %}
+      <p class="block-more"><a href="{{ '/faq/' | relative_url }}" class="btn btn-outline">查看更多 FAQ →</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== SEO 内容 ==================== -->
+  <section class="block block-surface" id="seo-content" aria-labelledby="seo-title">
+    <div class="container">
+      <div class="prose">
+        <h2 id="seo-title">一元机场: 高性价比网络加速方案</h2>
+        <p>在当今互联网时代, <strong>机场选择</strong>成为许多用户关注的话题。面对琳琅满目的机场服务商, 如何找到真正适合自己的<strong>便宜机场</strong>? 从线路质量、节点分布、流媒体解锁到客户端兼容性, 逐项考察才能做出明智决策。</p>
+        <h3>如何选择机场? 完整选购指南</h3>
+        <p>选择机场没有绝对的标准答案, 最重要的是找到符合个人需求和预算的方案。我们的<strong>机场选择</strong>推荐列表经过人工整理与持续更新, 涵盖从<strong>便宜机场</strong>到<strong>高速机场</strong>的多种选择。无论你是初次接触代理服务的新手, 还是追求极致体验的老用户, 都能在这里找到适合的解决方案。</p>
+        <p>更多选购方法见 <a href="{{ '/sections/duibi/' | relative_url }}">对比榜单栏目</a>, 实测框架见 <a href="{{ '/sections/pingce/' | relative_url }}">评测实测栏目</a>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="hero-dark" id="cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title" class="cta-title">开启你的高性价比网络体验</h2>
+      <p class="hero-desc">浏览推荐列表, 用最小成本验证体验, 再决定长期方案。</p>
+      <div class="hero-actions">
+        <a href="{{ '/airport/' | relative_url }}" class="btn-gradient">查看机场推荐 →</a>
+        <a href="{{ '/jichang/' | relative_url }}" class="btn-glass">获取最新地址</a>
+      </div>
+    </div>
+  </section>
+
+</div>

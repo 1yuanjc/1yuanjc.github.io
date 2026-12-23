@@ -1,0 +1,71 @@
+# ==========================================================================
+# 教程数据 · 用于 /tutorial/ 列表与详情页
+#   slug    路径 (/tutorial/<slug>/)
+#   name    教程名
+#   platform 平台
+#   icon    图标(取自 assets/images/icons/)
+#   summary 简介
+#   steps   步骤数组
+# ==========================================================================
+
+tutorials:
+
+  - slug: clash
+    name: Clash 教程
+    platform: 全平台
+    icon: protocol
+    summary: Clash Meta / Verge 配置教程, 从订阅导入到节点选择。
+    steps:
+      - 从官方或可信来源下载 Clash Meta / Verge 客户端
+      - 打开"配置"或"订阅"页面, 粘贴机场提供的订阅链接
+      - 点击更新, 等待节点自动拉取完成
+      - 选择延迟最低的节点, 开启系统代理
+      - 按需配置分流规则, 实现国内外智能分流
+
+  - slug: shadowrocket
+    name: Shadowrocket 教程
+    platform: iOS
+    icon: download
+    summary: iOS 小火箭配置教程, App Store 购买后导入订阅即可。
+    steps:
+      - 在 App Store 购买并安装 Shadowrocket
+      - 打开应用, 点击右上角"+"添加订阅
+      - 粘贴机场订阅链接, 保存并更新
+      - 选择节点, 打开顶部开关启用连接
+      - 在"设置"中开启按需连接, 实现自动代理
+
+  - slug: singbox
+    name: Sing-box 教程
+    platform: 全平台
+    icon: shield
+    summary: 新一代代理客户端配置, 支持最新协议。
+    steps:
+      - 下载对应平台的 Sing-box 客户端
+      - 导入机场订阅链接或配置文件
+      - 检查出站协议与入站设置
+      - 启动内核, 确认代理端口生效
+      - 在系统或浏览器中配置代理指向该端口
+
+  - slug: openclash
+    name: OpenClash 教程
+    platform: 路由器
+    icon: node
+    summary: 软路由 OpenWrt 全屋代理配置教程。
+    steps:
+      - 在 OpenWrt 中安装 OpenClash 插件
+      - 进入插件, 添加机场订阅链接
+      - 下载并选择内核, 应用配置
+      - 配置分流规则与 DNS
+      - 开启运行模式, 全屋设备自动走代理
+
+  - slug: subscription
+    name: 订阅导入教程
+    platform: 通用
+    icon: speed
+    summary: 订阅链接的获取、转换与导入通用流程。
+    steps:
+      - 在机场用户中心复制订阅链接
+      - 若客户端格式不匹配, 使用订阅转换服务
+      - 在客户端的订阅栏粘贴链接并更新
+      - 确认节点列表拉取成功
+      - 按延迟排序选择节点连接

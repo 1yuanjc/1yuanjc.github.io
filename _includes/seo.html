@@ -1,0 +1,98 @@
+{%- comment -%}
+  SEO 头部聚合模块
+  输出: title / description / keywords / canonical / robots / OG / Twitter / JSON-LD
+  参数(可选, 通过 include 传入):
+    page_title      覆盖标题
+    page_desc       覆盖描述
+    page_keywords   覆盖关键词(数组或字符串)
+    og_type         默认 website
+    noindex         传 true 时输出 noindex
+{%- endcomment -%}
+{%- assign site_kw = site.keywords.primary | append: "," -%}
+{%- assign _kw = page_keywords | default: page.keywords -%}
+{%- if _kw -%}
+  {%- assign kw_str = _kw | join: "," -%}
+{%- else -%}
+  {%- assign kw_str = site.keywords.primary -%}
+  {%- for k in site.keywords.secondary -%}
+    {%- assign kw_str = kw_str | append: "," | append: k -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign _title = page_title | default: page.title -%}
+{%- if _title and _title != site.title -%}
+  {%- assign full_title = _title | append: " | " | append: site.title -%}
+{%- else -%}
+  {%- assign full_title = site.title | append: " · " | append: site.tagline -%}
+{%- endif -%}
+{%- assign _desc = page_desc | default: page.description | default: site.description | strip_newlines -%}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ _desc | escape }}">
+<meta name="keywords" content="{{ kw_str | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if noindex %}
+<meta name="robots" content="noindex,follow">
+{%- else %}
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+{%- endif %}
+<meta name="author" content="{{ site.author }}">
+<meta name="theme-color" content="#c0392b">
+<meta name="format-detection" content="telephone=no">
+
+{%- comment -%} Open Graph {%- endcomment -%}
+<meta property="og:type" content="{{ og_type | default: 'website' }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ _desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{{ '/assets/images/og-cover.svg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+
+{%- comment -%} Twitter Card {%- endcomment -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ full_title | escape }}">
+<meta name="twitter:description" content="{{ _desc | escape }}">
+<meta name="twitter:image" content="{{ '/assets/images/og-cover.svg' | absolute_url }}">
+
+{%- comment -%} 站点级 JSON-LD {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
+      "url": "{{ '/' | absolute_url }}",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | strip_newlines | jsonify }},
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "{{ '/' | absolute_url }}#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ '/' | absolute_url }}#org",
+      "name": {{ site.title | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "logo": { "@type": "ImageObject", "url": "{{ site.logo | absolute_url }}" }
+    }
+  ]
+}
+</script>
+{%- if page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ _desc | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "author": { "@type": "Person", "name": {{ page.author | default: site.author | jsonify }} },
+  "publisher": { "@id": "{{ '/' | absolute_url }}#org" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absolute_url }}" },
+  "inLanguage": "zh-CN"
+}
+</script>
+{%- endif %}
